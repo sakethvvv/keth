@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KETH — Knowledge Empowered Through Hosting</title>
+<meta name="description" content="KETH is a premium technology-driven ecosystem bridging knowledge, hosted opportunities, communities, and future leaders. Founded by Saketh Vedullapalli.">
+<meta name="keywords" content="KETH, Knowledge Empowered Through Hosting, Saketh Vedullapalli, Startup Ecosystem, VLSI, Software Engineering, Talent Placement">
+
+<!-- Open Graph / Meta Telemetry -->
+<meta property="og:title" content="KETH — Knowledge Empowered Through Hosting">
+<meta property="og:description" content="A premium technology-driven ecosystem bridging knowledge, hosted opportunities, communities, and future leaders.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keth-ecosystem.pages.dev">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --white: #FFFFFF;
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #EEF2F6;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --brand-blue: #2563EB;
+  --brand-purple: #7C3AED;
+  --brand-gradient: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --card-shadow: 0 4px 30px rgba(15, 23, 42, 0.03), 0 1px 3px rgba(15, 23, 42, 0.02);
+  --card-shadow-hover: 0 20px 40px rgba(15, 23, 42, 0.08), 0 1px 10px rgba(15, 23, 42, 0.04);
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+body.dark-mode {
+  --white: #020617;
+  --bg-primary: #020617;
+  --bg-secondary: #0B1329;
+  --bg-tertiary: #1E293B;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --brand-blue: #3B82F6;
+  --brand-purple: #A78BFA;
+  --brand-gradient: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+  --glass-bg: rgba(11, 19, 41, 0.8);
+  --glass-border: rgba(248, 250, 252, 0.1);
+  --card-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  --card-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; background: var(--bg-primary); }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* INITIAL PRELOADER */
+#loader {
+  position: fixed; inset: 0; background: var(--white); z-index: 9999;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+  background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.97); } }
+
+/* STICKY GLASSMORPHISM NAVBAR */
+nav {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+  z-index: 1000; width: calc(100% - 32px); max-width: 1200px;
+  background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
+  padding: 0 24px; box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.nav-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem;
+  background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-decoration: none; letter-spacing: -0.03em;
+}
+.nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+.nav-links a {
+  color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; font-weight: 600;
+  padding: 8px 16px; border-radius: var(--radius-sm); transition: all 0.2s ease;
+}
+.nav-links a:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.btn-nav-link { text-decoration: none; font-size: 0.875rem; font-weight: 600; color: var(--text-secondary); padding: 8px 16px; }
+.btn-nav-link:hover { color: var(--text-primary); }
+.btn-nav-cta {
+  background: var(--text-primary); color: var(--white); text-decoration: none;
+  font-size: 0.875rem; font-weight: 700; padding: 10px 20px; border-radius: var(--radius-sm);
+  box-shadow: var(--card-shadow); transition: all 0.2s ease;
+}
+.btn-nav-cta:hover { background: var(--brand-blue); color: #FFFFFF; transform: translateY(-1px); }
+
+/* RESPONSIVE MOBILE NAVIGATION */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border: none; background: transparent; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: 0.3s ease; }
+.mobile-menu {
+  display: none; position: fixed; inset: 0; background: var(--bg-secondary);
+  z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  opacity: 0; transition: all 0.3s ease; visibility: hidden;
+}
+.mobile-menu.open { display: flex; opacity: 1; visibility: visible; }
+.mobile-menu a {
+  font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 800;
+  color: var(--text-primary); text-decoration: none; transition: color 0.2s ease;
+}
+.mobile-menu a:hover { color: var(--brand-blue); }
+.close-menu { position: absolute; top: 24px; right: 24px; font-size: 2rem; cursor: pointer; background: none; border: none; color: var(--text-primary); }
+
+/* PREMIUM HERO SECTION */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 140px 24px 80px; position: relative; overflow: hidden;
+}
+.hero-bg-blur {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+}
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.15; }
+.orb-1 { width: 600px; height: 600px; top: -100px; right: -100px; background: #2563EB; animation: floatOrb 12s infinite alternate; }
+.orb-2 { width: 500px; height: 500px; bottom: -100px; left: -100px; background: #7C3AED; animation: floatOrb 16s infinite alternate-reverse; }
+@keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, 40px) scale(1.1); } }
+
+.hero-content {
+  max-width: 1200px; width: 100%; margin: 0 auto; position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--bg-tertiary);
+  padding: 6px 14px; border-radius: 100px; font-size: 0.8rem; font-weight: 700; color: var(--brand-blue);
+  text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 24px;
+}
+.hero-tag span { width: 6px; height: 6px; background: var(--brand-blue); border-radius: 50%; }
+h1.hero-headline {
+  font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 800;
+  line-height: 1.1; letter-spacing: -0.04em; color: var(--text-primary); margin-bottom: 24px;
+}
+h1.hero-headline span { background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-subheadline {
+  font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--text-secondary); line-height: 1.6;
+  max-width: 580px; margin-bottom: 40px; font-weight: 400;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 48px; }
+.btn-main {
+  display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
+  border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 700; text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; border: none;
+}
+.btn-main-primary { background: var(--text-primary); color: var(--white); box-shadow: var(--card-shadow); }
+.btn-main-primary:hover { background: var(--brand-blue); color: #FFFFFF; transform: translateY(-2px); }
+.btn-main-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm); }
+.btn-main-secondary:hover { border-color: var(--brand-purple); transform: translateY(-2px); }
+
+/* FUTURISTIC ECOSYSTEM HERO VISUAL WIRE */
+.hero-visual-canvas {
+  background: var(--bg-secondary); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl); padding: 40px; box-shadow: var(--shadow-xl);
+  position: relative; overflow: hidden;
+}
+.visual-grid-bg {
+  position: absolute; inset: 0; background-image: linear-gradient(rgba(37,99,235,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.03) 1px, transparent 1px);
+  background-size: 30px 30px; mask-image: radial-gradient(circle, black, transparent 85%);
+}
+.mesh-node-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; position: relative; z-index: 1; }
+.mesh-node {
+  background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 18px;
+  border-radius: var(--radius-sm); box-shadow: var(--card-shadow); transition: all 0.3s ease;
+}
+.mesh-node:hover { transform: scale(1.03); border-color: var(--brand-blue); }
+.mesh-node h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+.mesh-node p { font-size: 0.75rem; color: var(--text-secondary); }
+
+/* TRUSTED TELEMETRY CARD WALL */
+.trust-telemetry { padding: 40px 24px; background: var(--bg-secondary); border-y: 1px solid var(--glass-border); }
+.telemetry-inner {
+  max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;
+}
+.telemetry-card { text-align: center; padding: 16px; }
+.telemetry-num {
+  font-family: 'Syne', sans-serif; font-size: 2.75rem; font-weight: 800; line-height: 1;
+  background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em; margin-bottom: 6px;
+}
+.telemetry-label { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* STRUCTURAL CONTAINER SECTIONS */
+section { padding: 120px 24px; position: relative; }
+.section-header { text-align: center; max-width: 680px; margin: 0 auto 80px; }
+.section-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--brand-blue);
+  text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 12px; display: block;
+}
+.section-title {
+  font-family: 'Syne', sans-serif; font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800;
+  line-height: 1.15; letter-spacing: -0.03em; color: var(--text-primary); margin-bottom: 16px;
+}
+.section-desc { font-size: 1rem; color: var(--text-secondary); font-weight: 400; }
+
+/* ABOUT STRATEGIC VISION SECTION */
+#about { background: var(--bg-primary); }
+.about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; max-width: 1200px; margin: 0 auto; }
+.about-text h3 { font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 800; margin-bottom: 20px; }
+.about-text p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px; }
+.about-vision-box { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.vision-card {
+  background: var(--bg-secondary); border: 1px solid var(--glass-border); padding: 24px;
+  border-radius: var(--radius-sm); box-shadow: var(--card-shadow);
+}
+.vision-card h4 { font-family: 'Syne', sans-serif; font-size: 1.1rem; color: var(--brand-blue); margin-bottom: 8px; }
+.vision-card p { font-size: 0.875rem; color: var(--text-secondary); margin: 0; }
+
+/* ECOSYSTEM ANIMATED ROADMAP TRACK */
+#ecosystem { background: var(--bg-secondary); }
+.roadmap-flow {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; max-width: 1200px; margin: 0 auto; position: relative;
+}
+.roadmap-card {
+  background: var(--bg-primary); border: 1px solid var(--glass-border); padding: 24px 16px;
+  border-radius: var(--radius-sm); text-align: center; position: relative; transition: all 0.3s ease;
+}
+.roadmap-card:hover { border-color: var(--brand-purple); transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+.roadmap-step-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; background: var(--brand-gradient);
+  color: #FFFFFF; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; font-weight: 700;
+}
+.roadmap-card h4 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+.roadmap-card p { font-size: 0.75rem; color: var(--text-secondary); }
+
+/* SERVICE CARDS GRID ("WHAT KETH HOSTS") */
+#hosts { background: var(--bg-primary); }
+.services-matrix {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto;
+}
+.service-premium-card {
+  background: var(--bg-secondary); border: 1px solid var(--glass-border); padding: 32px;
+  border-radius: var(--radius-lg); box-shadow: var(--card-shadow); transition: all 0.3s ease;
+}
+.service-premium-card:hover { transform: translateY(-6px); border-color: var(--brand-blue); box-shadow: var(--card-shadow-hover); }
+.service-icon-layer { font-size: 2rem; margin-bottom: 20px; display: block; }
+.service-premium-card h4 { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 800; margin-bottom: 12px; }
+.service-premium-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.service-premium-card li { font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+.service-premium-card li::before { content: '✦'; color: var(--brand-blue); font-size: 0.75rem; }
+
+/* WHY CHOOSE KETH MATRICES */
+#why { background: var(--bg-secondary); }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+.why-card {
+  background: var(--bg-primary); border: 1px solid var(--glass-border); padding: 32px;
+  border-radius: var(--radius-sm); transition: all 0.25s ease;
+}
+.why-card:hover { border-color: var(--brand-blue); box-shadow: var(--card-shadow-hover); }
+.why-card h4 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.why-card p { font-size: 0.875rem; color: var(--text-secondary); }
+
+/* OPPORTUNITIES FILTERS & GRIDS */
+#opportunities { background: var(--bg-primary); }
+.opportunities-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto;
+}
+.opportunity-node {
+  background: var(--bg-secondary); border: 1px solid var(--glass-border); padding: 28px;
+  border-radius: var(--radius-sm); box-shadow: var(--card-shadow); transition: all 0.3s ease;
+}
+.opportunity-node:hover { transform: translateY(-4px); border-color: var(--brand-blue); box-shadow: var(--card-shadow-hover); }
+.opportunity-node h4 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+.opportunity-node p { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 16px; }
+.opportunity-link { font-size: 0.85rem; font-weight: 700; color: var(--brand-blue); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.opportunity-link:hover { color: var(--brand-purple); }
+
+/* STARTUP PRICING STRUCTURE LAYER */
+#pricing { background: var(--bg-secondary); }
+.pricing-matrix {
+  display: grid; grid-template-columns: 0.9fr 1.2fr 0.9fr; gap: 24px; max-width: 1250px; margin: 0 auto; align-items: center;
+}
+.pricing-tier {
+  background: var(--bg-primary); border: 1px solid var(--glass-border); padding: 40px 32px;
+  border-radius: var(--radius-lg); box-shadow: var(--card-shadow); position: relative; transition: all 0.3s ease;
+}
+.pricing-tier.popular-tier {
+  background: var(--bg-secondary); border: 2px solid var(--brand-blue); padding: 56px 36px; z-index: 2;
+}
+.popular-badge {
+  position: absolute; top: 20px; right: 20px; background: var(--brand-blue); color: #FFFFFF;
+  font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 100px; letter-spacing: 0.05em;
+}
+.pricing-tier h4 { font-family: 'Syne', sans-serif; font-size: 1.35rem; font-weight: 800; margin-bottom: 8px; }
+.pricing-cost { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 24px; line-height: 1; }
+.pricing-cost span { font-size: 0.9rem; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-secondary); font-weight: 400; }
+.pricing-tier ul { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.pricing-tier li { font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+.btn-pricing-trigger {
+  width: 100%; display: block; text-align: center; padding: 12px 24px; border-radius: var(--radius-sm);
+  font-size: 0.9rem; font-weight: 700; text-decoration: none; transition: all 0.2s ease; cursor: pointer; border: none;
+}
+.btn-pricing-free { background: var(--bg-tertiary); color: var(--text-primary); }
+.btn-pricing-free:hover { background: var(--text-primary); color: var(--white); }
+.btn-pricing-pro { background: var(--brand-gradient); color: #FFFFFF; box-shadow: 0 4px 15px rgba(37,99,235,0.25); }
+.btn-pricing-pro:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,99,235,0.4); }
+
+/* EXCLUSIVE VALUE DEPLOYMENT ROW */
+.why-pro-box {
+  max-width: 900px; margin: 64px auto 0; background: var(--glass-bg); border: 1px solid var(--brand-purple);
+  padding: 40px; border-radius: var(--radius-xl); box-shadow: var(--card-shadow-hover);
+}
+.pro-box-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.pro-box-text h5 { font-family: 'Syne', sans-serif; font-size: 1.5rem; margin-bottom: 12px; background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.pro-box-text p { font-size: 0.9rem; color: var(--text-secondary); }
+.pro-box-badges { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pro-badge-node { background: var(--bg-tertiary); padding: 12px; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 700; text-align: center; }
+
+/* TESTIMONIALS STRUCTURE GRID */
+#testimonials { background: var(--bg-primary); }
+.testimonials-matrix {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto;
+}
+.testimonial-premium-card {
+  background: var(--bg-secondary); border: 1px solid var(--glass-border); padding: 32px;
+  border-radius: var(--radius-lg); box-shadow: var(--card-shadow);
+}
+.testimonial-rating { color: var(--gold); margin-bottom: 16px; font-size: 0.85rem; }
+.testimonial-premium-card p { font-size: 0.95rem; font-style: italic; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
+.testimonial-profile { display: flex; align-items: center; gap: 12px; }
+.test-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--brand-gradient);
+  color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+}
+.test-meta h5 { font-size: 0.9rem; font-weight: 700; }
+.test-meta span { font-size: 0.75rem; color: var(--text-muted); }
+
+/* PARTNER ORGANIZATIONS CAROUSEL LOGO TRACK */
+#partners { background: var(--bg-secondary); padding: 80px 24px; }
+.logo-wall-wrapper { overflow: hidden; width: 100%; position: relative; margin-top: 40px; }
+.logo-wall-wrapper::before, .logo-wall-wrapper::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none;
+}
+.logo-wall-wrapper::before { left: 0; background: linear-gradient(90deg, var(--bg-secondary), transparent); }
+.logo-wall-wrapper::after { right: 0; background: linear-gradient(-90deg, var(--bg-secondary), transparent); }
+.logo-wall-track { display: flex; gap: 48px; width: max-content; animation: wallScroll 25s linear infinite; }
+.partner-logo-item {
+  font-family: 'Syne', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--text-muted);
+  letter-spacing: -0.03em; text-transform: uppercase; display: flex; align-items: center;
+}
+@keyframes wallScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* INVESTOR-GRADE FOUNDER INTERFACE SHEET */
+#founder { background: var(--bg-primary); }
+.founder-profile-sheet {
+  max-width: 1000px; margin: 0 auto; background: var(--bg-secondary); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl); padding: 56px; box-shadow: var(--shadow-xl);
+  display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: center;
+}
+.founder-imagery-box { text-align: center; }
+.founder-monogram-shield {
+  width: 180px; height: 180px; border-radius: var(--radius-xl); background: var(--brand-gradient);
+  display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif;
+  font-size: 3.5rem; font-weight: 800; color: #FFFFFF; margin: 0 auto 24px; box-shadow: var(--card-shadow-hover);
+}
+.founder-socials-row { display: flex; justify-content: center; gap: 12px; }
+.founder-social-node {
+  color: var(--text-secondary); font-size: 0.85rem; font-weight: 700; text-decoration: none;
+  padding: 6px 12px; background: var(--bg-primary); border-radius: 6px; transition: all 0.2s;
+}
+.founder-social-node:hover { background: var(--brand-blue); color: #FFFFFF; }
+.founder-bio-box h3 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; margin-bottom: 4px; }
+.founder-bio-box h4 { font-size: 1rem; color: var(--brand-blue); font-weight: 600; margin-bottom: 24px; }
+.founder-bio-box p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; margin: 0; font-weight: 300; }
+
+/* SEGMENTED GATEWAY ("JOIN KETH NOW") */
+#join { background: var(--bg-secondary); }
+.segmented-gateway-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto;
+}
+.gateway-segment-card {
+  background: var(--bg-primary); border: 1px solid var(--glass-border); padding: 40px 32px;
+  border-radius: var(--radius-lg); text-align: center; transition: all 0.25s ease;
+}
+.gateway-segment-card:hover { border-color: var(--brand-blue); transform: scale(1.02); }
+.gateway-segment-card h4 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+.gateway-segment-card span { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--brand-purple); display: block; margin-bottom: 24px; font-weight: 600; }
+.btn-gateway-trigger {
+  display: inline-block; width: 100%; padding: 12px 24px; background: var(--text-primary); color: var(--white);
+  font-size: 0.9rem; font-weight: 700; text-decoration: none; border-radius: var(--radius-sm); transition: all 0.2s;
+}
+.gateway-segment-card:hover .btn-gateway-trigger { background: var(--brand-blue); color: #FFFFFF; }
+
+/* ENTERPRISE ACCESS ROUTING GATEWAY (CONTACT SHELL) */
+#contact { background: var(--bg-primary); }
+.contact-grid-mesh {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; max-width: 1200px; margin: 0 auto; align-items: start;
+}
+.contact-meta-card h3 { font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 12px; }
+.contact-meta-card p { color: var(--text-secondary); margin-bottom: 40px; }
+.contact-link-node {
+  display: flex; align-items: center; gap: 16px; background: var(--bg-secondary); padding: 16px 20px;
+  border-radius: var(--radius-sm); border: 1px solid var(--glass-border); text-decoration: none; color: var(--text-primary);
+  margin-bottom: 12px; box-shadow: var(--card-shadow); transition: transform 0.2s;
+}
+.contact-link-node:hover { transform: translateX(4px); border-color: var(--brand-blue); }
+.contact-link-icon-wrap { font-size: 1.25rem; }
+.contact-link-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.contact-link-val { font-size: 0.95rem; font-weight: 700; }
+
+.contact-interactive-form {
+  background: var(--bg-secondary); border: 1px solid var(--glass-border); padding: 40px;
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-xl);
+}
+.form-twin-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-input-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.form-input-group label { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); }
+.form-input-group input, .form-input-group textarea {
+  padding: 12px 16px; border: 1.5px solid var(--glass-border); border-radius: var(--radius-sm);
+  font-size: 0.9rem; font-family: inherit; background: var(--bg-primary); color: var(--text-primary); outline: none;
+  transition: border-color 0.2s;
+}
+.form-input-group input:focus, .form-input-group textarea:focus { border-color: var(--brand-blue); }
+.form-input-group textarea { min-height: 120px; resize: vertical; }
+.form-success-toast { display: none; background: #ECFDF5; border: 1px solid #A7F3D0; color: #059669; padding: 12px; border-radius: 6px; text-align: center; margin-top: 12px; font-weight: 700; }
+
+/* FOOTER ARCHITECTURE MESH */
+footer { background: #020617; color: #94A3B8; padding: 80px 24px 40px; border-top: 1px solid rgba(248, 250, 252, 0.05); }
+.footer-inner-mesh {
+  max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 48px;
+  padding-bottom: 48px; border-bottom: 1px solid rgba(248, 250, 252, 0.08);
+}
+.footer-brand-summary h4 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: #FFFFFF; margin-bottom: 8px; }
+.footer-brand-summary p { font-size: 0.875rem; max-width: 320px; line-height: 1.6; }
+.footer-col h5 { font-family: 'Syne', sans-serif; font-size: 0.9rem; color: #FFFFFF; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a { color: #64748B; text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+.footer-col a:hover { color: #FFFFFF; }
+.footer-bottom-bar { max-width: 1200px; margin: 32px auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #64748B; }
+
+/* STICKY FLOATING ACCESS PORTAL BUILD */
+.sticky-access-portal { position: fixed; bottom: 24px; right: 24px; z-index: 99; }
+.btn-sticky-join {
+  background: var(--brand-gradient); color: #FFFFFF; padding: 14px 24px; border-radius: 100px;
+  font-weight: 800; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 10px 25px rgba(37,99,235,0.35); transition: all 0.25s ease; border: none; cursor: pointer;
+}
+.btn-sticky-join:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(37,99,235,0.5); }
+
+/* ENVIRONMENT CONTROL LAYER (THEME SWITCH) */
+.theme-switch-layer {
+  position: fixed; bottom: 24px; left: 24px; z-index: 99;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--bg-secondary); border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--card-shadow);
+}
+
+/* INTERSECTION REVEAL SCRAPE */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ADDITIONAL CONTAINER MEDIA SCALERS */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-subheadline { margin: 0 auto 40px; }
+  .hero-actions { justify-content: center; }
+  .about-split { grid-template-columns: 1fr; gap: 48px; }
+  .roadmap-flow { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .services-matrix { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .opportunities-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-matrix { grid-template-columns: 1fr; max-width: 500px; }
+  .pricing-tier.popular-tier { padding: 40px 32px; }
+  .why-pro-box { margin: 48px 0 0; }
+  .pro-box-inner { grid-template-columns: 1fr; gap: 24px; }
+  .testimonials-matrix { grid-template-columns: 1fr 1fr; }
+  .founder-profile-sheet { grid-template-columns: 1fr; text-align: center; gap: 32px; padding: 40px; }
+  .segmented-gateway-grid { grid-template-columns: 1fr; }
+  .contact-grid-mesh { grid-template-columns: 1fr; gap: 48px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-actions { display: none; }
+  .hamburger { display: flex; }
+  .telemetry-inner { grid-template-columns: 1fr 1fr; }
+  .roadmap-flow { grid-template-columns: 1fr 1fr; }
+  .services-matrix { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .opportunities-grid { grid-template-columns: 1fr; }
+  .testimonials-matrix { grid-template-columns: 1fr; }
+  .form-twin-row { grid-template-columns: 1fr; gap: 0; }
+  .footer-inner-mesh { grid-template-columns: 1fr; gap: 32px; }
+  .telemetry-inner div:last-child { grid-column: span 2; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- APP PRELOADER SCREEN -->
+<div id="loader">
+  <div class="loader-logo">KETH</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- FIXED NAVIGATION LAYOUT HEADER -->
+<header>
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">KETH</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#ecosystem">Ecosystem</a></li>
+        <li><a href="#opportunities">Opportunities</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#pricing" class="btn-nav-link">Login</a>
+        <a href="#pricing" class="btn-nav-cta">Join KETH</a>
+      </div>
+      <button class="hamburger" aria-label="Open interaction menu" onclick="toggleMobileMenu(true)">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- PORTABLE APP MOBILE REPLICATOR SHEET -->
+<div class="mobile-menu" role="dialog" aria-modal="true">
+  <button class="close-menu" aria-label="Close menu" onclick="toggleMobileMenu(false)">✕</button>
+  <a href="#home" onclick="toggleMobileMenu(false)">Home</a>
+  <a href="#about" onclick="toggleMobileMenu(false)">About</a>
+  <a href="#ecosystem" onclick="toggleMobileMenu(false)">Ecosystem</a>
+  <a href="#opportunities" onclick="toggleMobileMenu(false)">Opportunities</a>
+  <a href="#pricing" onclick="toggleMobileMenu(false)">Pricing</a>
+  <a href="#contact" onclick="toggleMobileMenu(false)">Contact</a>
+</div>
+
+<!-- CONTAINER RUNTIME HERO PORTAL -->
+<section class="hero" id="home">
+  <div class="hero-bg-blur">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text-block">
+      <div class="hero-tag"><span></span>Knowledge Innovation Network</div>
+      <h1 class="hero-headline">Knowledge Empowered<br>Through <span>Hosting</span></h1>
+      <p class="hero-subheadline">KETH creates a powerful ecosystem where learning, opportunities, innovation, communities, internships, projects, networking, and career growth come together to build the future.</p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-main btn-main-primary">Join KETH Ecosystem</a>
+        <a href="#opportunities" class="btn-main btn-main-secondary">Explore Opportunities</a>
+        <a href="#contact" class="btn-main btn-main-secondary">Host With KETH</a>
+      </div>
+    </div>
+    <div class="hero-visual-canvas">
+      <div class="visual-grid-bg"></div>
+      <div class="mesh-node-container">
+        <div class="mesh-node"><h4>Students</h4><p>Accelerate localized training.</p></div>
+        <div class="mesh-node"><h4>Developers</h4><p>Compile custom hardware/software modules.</p></div>
+        <div class="mesh-node"><h4>Entrepreneurs</h4><p>Launch structured ecosystem ventures.</p></div>
+        <div class="mesh-node"><h4>Recruiters</h4><p>Source benchmarked target profiles.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+  </div>
+</section>
+
+<!-- TELEMETRY COUNTER SECTION -->
+<div class="trust-telemetry">
+  <div class="telemetry-inner">
+    <div class="telemetry-card"><div class="telemetry-num" data-target="1000">0</div><div class="telemetry-label">Community Members</div></div>
+    <div class="telemetry-card"><div class="telemetry-num" data-target="500">0</div><div class="telemetry-label">Opportunities Created</div></div>
+    <div class="telemetry-card"><div class="telemetry-num" data-target="100">0</div><div class="telemetry-label">Projects Supported</div></div>
+    <div class="telemetry-card"><div class="telemetry-num" data-target="50">0</div><div class="telemetry-label">Partner Orgs</div></div>
+    <div class="telemetry-card"><div class="telemetry-num" data-target="100">0</div><div class="telemetry-label">Events Hosted</div></div>
+  </div>
+</div>
+
+<!-- STRATEGIC OVERVIEW (ABOUT) -->
+<section id="about">
+  <div class="container">
+    <div class="about-split">
+      <div class="about-text reveal">
+        <span class="section-label">// platform blueprint</span>
+        <h2 class="section-title">Building The Future Through Knowledge & Opportunity</h2>
+        <p>KETH is more than a platform. It is a growing ecosystem designed to empower individuals through learning, collaboration, innovation, networking, projects, internships, and career opportunities.</p>
+        <p>Our goal is to create a world where talent is empowered through hosted experiences and meaningful opportunities.</p>
+      </div>
+      <div class="about-visual-track reveal">
+        <div class="about-vision-box">
+          <div class="vision-card"><h4>Our Mission</h4><p>To empower individuals through knowledge, collaboration, and opportunity creation.</p></div>
+          <div class="vision-card"><h4>Our Vision</h4><p>To become a globally recognized ecosystem that enables learning, innovation, leadership, and growth.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM ANIMATED STAGE LINE (ROADMAP) -->
+<section id="ecosystem">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">// operational matrix</span>
+      <h2 class="section-title">The KETH Core Journey</h2>
+      <p class="section-desc">Trace the sequential growth stages of developers and founders inside our ecosystem environment.</p>
+    </div>
+    <div class="roadmap-flow reveal">
+      <div class="roadmap-card"><div class="roadmap-step-num">1</div><h4>Learn</h4><p>Acquire high-demand domain technical proficiencies.</p></div>
+      <div class="roadmap-card"><div class="roadmap-step-num">2</div><h4>Build</h4><p>Convert functional ideas into tangible structural prototypes.</p></div>
+      <div class="roadmap-card"><div class="roadmap-step-num">3</div><h4>Collaborate</h4><p>Form dynamic cross-disciplinary production assembly squads.</p></div>
+      <div class="roadmap-card"><div class="roadmap-step-num">4</div><h4>Host</h4><p>Orchestrate active knowledge challenges and platform tracks.</p></div>
+      <div class="roadmap-card"><div class="roadmap-step-num">5</div><h4>Grow</h4><p>Scale technical performance velocity via continuous testing.</p></div>
+      <div class="roadmap-card"><div class="roadmap-step-num">6</div><h4>Lead</h4><p>Establish high-impact community network nodes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES GRID ("WHAT KETH HOSTS") -->
+<section id="hosts">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">// environment hosting operations</span>
+      <h2 class="section-title">Ecosystem Infrastructure Programs</h2>
+      <p class="section-desc">Explore the premium engagement suites managed and hosted directly by our engineers.</p>
+    </div>
+    <div class="services-matrix reveal">
+      <div class="service-premium-card">
+        <span class="service-icon-layer">📚</span>
+        <h4>Learning Programs</h4>
+        <ul><li>Workshops</li><li>Skill Development</li><li>Technical Training</li><li>Certifications</li></ul>
+      </div>
+      <div class="service-premium-card">
+        <span class="service-icon-layer">💡</span>
+        <h4>Innovation Programs</h4>
+        <ul><li>Hackathons</li><li>Ideathons</li><li>Challenges</li><li>Startup Competitions</li></ul>
+      </div>
+      <div class="service-premium-card">
+        <span class="service-icon-layer">📈</span>
+        <h4>Career Growth</h4>
+        <ul><li>Internships</li><li>Career Guidance</li><li>Resume Reviews</li><li>Mentorship</li></ul>
+      </div>
+      <div class="service-premium-card">
+        <span class="service-icon-layer">🌐</span>
+        <h4>Community Building</h4>
+        <ul><li>Student Communities</li><li>Developer Networks</li><li>Professional Groups</li><li>Networking Events</li></ul>
+      </div>
+      <div class="service-premium-card">
+        <span class="service-icon-layer">🎤</span>
+        <h4>Technology Events</h4>
+        <ul><li>Webinars</li><li>Conferences</li><li>Industry Talks</li><li>Expert Sessions</li></ul>
+      </div>
+      <div class="service-premium-card">
+        <span class="service-icon-layer">🚀</span>
+        <h4>Startup Support</h4>
+        <ul><li>Founder Communities</li><li>Project Collaboration</li><li>Innovation Programs</li><li>Startup Networking</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE KETH BOX PACK -->
+<section id="why">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">// alignment vectors</span>
+      <h2 class="section-title">Engineered for Tangible Advantage</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card"><h4>Community First</h4><p>Build meaningful connections across a vetted network node grid.</p></div>
+      <div class="why-card"><h4>Innovation Driven</h4><p>Encourage creativity and rapid technology pipeline prototyping.</p></div>
+      <div class="why-card"><h4>Opportunity Creation</h4><p>Unlock structured growth channels directly map-linked to global markets.</p></div>
+      <div class="why-card"><h4>Industry Exposure</h4><p>Learn directly from active product professionals and domain masters.</p></div>
+      <div class="why-card"><h4>Leadership Development</h4><p>Develop communication and executive traits in real-world team loops.</p></div>
+      <div class="why-card"><h4>Real Impact</h4><p>Focus strictly on measurable outcomes and functional software delivery builds.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED NETWORK OPPORTUNITIES SECTION -->
+<section id="opportunities">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">// direct vectors</span>
+      <h2 class="section-title">Active Platform Pipelines</h2>
+    </div>
+    <div class="opportunities-grid reveal">
+      <div class="opportunity-node"><h4>Internship Programs</h4><p>Apply for industry internships structured around real code ownership milestones.</p><a href="#pricing" class="opportunity-link">Request Authorization →</a></div>
+      <div class="opportunity-node"><h4>Project Collaborations</h4><p>Work on production-grade codebases alongside expert system architects.</p><a href="#pricing" class="opportunity-link">Initialize Workspace →</a></div>
+      <div class="opportunity-node"><h4>Community Events</h4><p>Participate in technical deep-dives and design synthesis reviews.</p><a href="#pricing" class="opportunity-link">Register Seat →</a></div>
+      <div class="opportunity-node"><h4>Startup Challenges</h4><p>Solve high-impact problems provided directly by venture funds.</p><a href="#pricing" class="opportunity-link">Review Parameters →</a></div>
+      <div class="opportunity-node"><h4>Workshops</h4><p>Master specific language protocols through advanced simulation configurations.</p><a href="#pricing" class="opportunity-link">Enter Lab Portal →</a></div>
+      <div class="opportunity-node"><h4>Mentorship Programs</h4><p>Align your trajectory through 1-on-1 configuration reviews with seniors.</p><a href="#pricing" class="opportunity-link">Schedule Sync →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- STARTUP PRICING SEGMENT CORE SHEET -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">// membership gateways</span>
+      <h2 class="section-title">Choose Your Growth Journey</h2>
+      <p class="section-desc">Invest once. Gain lifetime access to foundational structural tracks, direct internship alerts, and elite community loops.</p>
+    </div>
+    <div class="pricing-matrix reveal">
+      <div class="pricing-tier">
+        <h4>Starter Plan</h4>
+        <div class="pricing-cost">FREE</div>
+        <ul><li>Community Access</li><li>Event Notifications</li><li>Basic Resources</li><li>Opportunity Updates</li></ul>
+        <a href="#contact" class="btn-pricing-trigger btn-pricing-free">Get Started Free</a>
+      </div>
+      <div class="pricing-tier popular-tier">
+        <span class="popular-badge">MOST POPULAR</span>
+        <h4>KETH Pro Membership</h4>
+        <div class="pricing-cost">₹999<span> / Lifetime Access</span></div>
+        <ul>
+          <li>✅ Lifetime Community Access</li>
+          <li>✅ Premium KETH Membership</li>
+          <li>✅ Exclusive Workshops</li>
+          <li>✅ Internship Opportunities</li>
+          <li>✅ Project Collaboration Access</li>
+          <li>✅ Career Guidance & Mentorship</li>
+          <li>✅ Founder Community Access</li>
+        </ul>
+        <button type="button" class="btn-pricing-trigger btn-pricing-pro" onclick="triggerProCheckout()">🚀 Join KETH Pro – ₹999</button>
+      </div>
+      <div class="pricing-tier">
+        <h4>Organization Partnership</h4>
+        <div class="pricing-cost">Custom</div>
+        <ul><li>Event Hosting Modules</li><li>Recruitment Support Layers</li><li>Talent Outreach Scrapes</li><li>Brand Network Promotion</li><li>Workshop Collaborations</li></ul>
+        <a href="#contact" class="btn-pricing-trigger btn-pricing-free">Contact Sales</a>
+      </div>
+    </div>
+
+    <!-- EXCLUSIVE BOX CONTEXT MESH -->
+    <div class="why-pro-box reveal">
+      <div class="pro-box-inner">
+        <div class="pro-box-text">
+          <h5>Why KETH Pro?</h5>
+          <p>KETH Pro is designed to provide long-term value through exclusive opportunities, learning experiences, networking events, mentorship, and community-driven growth. A single membership unlocks access to a growing ecosystem focused on helping members learn, build, collaborate, and succeed.</p>
+        </div>
+        <div class="pro-box-badges">
+          <div class="pro-badge-node">One-Time Payment</div>
+          <div class="pro-badge-node">No Monthly Fees</div>
+          <div class="pro-badge-node">Lifetime Access</div>
+          <div class="pro-badge-node">Future Perks Included</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL PREVIEW MATRIX -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">// validation tracking</span>
+      <h2 class="section-title">Ecosystem Reviews</h2>
+    </div>
+    <div class="testimonials-matrix reveal">
+      <div class="testimonial-premium-card">
+        <div class="testimonial-rating">★★★★★</div>
+        <p>"The structure of KETH Pro completely shifted my approach to engineering logic design. The direct project access led to my tech internship."</p>
+        <div class="testimonial-profile">
+          <div class="test-avatar">AM</div>
+          <div class="test-meta"><h5>Ananya Mishra</h5><span>ECE Undergraduate Student</span></div>
+        </div>
+      </div>
+      <div class="testimonial-premium-card">
+        <div class="testimonial-rating">★★★★★</div>
+        <p>"Sourcing technical profiles via KETH pipelines cut our screening timeline in half. The candidates show superior codebase testing familiarity."</p>
+        <div class="testimonial-profile">
+          <div class="test-avatar">RK</div>
+          <div class="test-meta"><h5>Rahul Kumar</h5><span>Technical Talent Acquisition</span></div>
+        </div>
+      </div>
+      <div class="testimonial-premium-card">
+        <div class="testimonial-rating">★★★★★</div>
+        <p>"Building out validation tracks directly within the KETH community layer enabled our startup to source outstanding junior engineers instantly."</p>
+        <div class="testimonial-profile">
+          <div class="test-avatar">KV</div>
+          <div class="test-meta"><h5>Karthik Verma</h5><span>Venture Founder</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER WALL LOGO STRIP -->
+<div id="partners">
+  <div class="logo-wall-wrapper">
+    <div class="logo-wall-track">
+      <div class="partner-logo-item">ADITYA UNIVERSITY</div>
+      <div class="partner-logo-item">TECHNICAL HUB</div>
+      <div class="partner-logo-item">KETH NETWORKS</div>
+      <div class="partner-logo-item">CADENCE CHANNELS</div>
+      <div class="partner-logo-item">VERILOG LABS</div>
+      <!-- DUP TRACK ENGINE FOR LOOP HOVER -->
+      <div class="partner-logo-item">ADITYA UNIVERSITY</div>
+      <div class="partner-logo-item">TECHNICAL HUB</div>
+      <div class="partner-logo-item">KETH NETWORKS</div>
+      <div class="partner-logo-item">CADENCE CHANNELS</div>
+      <div class="partner-logo-item">VERILOG LABS</div>
+    </div>
+  </div>
+</div>
+
+<!-- INVESTMENT FOUNDER EXEC SHEET -->
+<section id="founder">
+  <div class="container">
+    <div class="founder-profile-sheet reveal">
+      <div class="founder-imagery-box">
+        <div class="founder-monogram-shield">SV</div>
+        <div class="founder-socials-row">
+          <a href="https://linkedin.com/in/saketh-vedullapalli" target="_blank" rel="noopener" class="founder-social-node">LinkedIn</a>
+          <a href="https://github.com/sakethvvv" target="_blank" rel="noopener" class="founder-social-node">GitHub</a>
+        </div>
+      </div>
+      <div class="founder-bio-box">
+        <span class="section-label">// leadership profile</span>
+        <h3>Saketh Vedullapalli</h3>
+        <h4>Founder & CEO, KETH[cite: 3]</h4>
+        <p>Technology enthusiast, entrepreneur, and community builder passionate about empowering individuals through knowledge, innovation, and opportunity creation. Structuring integrated technical pipelines that link high-performing student groups directly with live venture tracking operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGMENTED REGISTRATION MATRIX -->
+<section id="join">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">// gateway nodes</span>
+      <h2 class="section-title">Select Your Entry Node</h2>
+    </div>
+    <div class="segmented-gateway-grid reveal">
+      <div class="gateway-segment-card"><h4>Students</h4><span>Learn · Build · Grow[cite: 3]</span><a href="#pricing" class="btn-gateway-trigger">Join Now</a></div>
+      <div class="gateway-segment-card"><h4>Professionals</h4><span>Connect · Collaborate · Lead[cite: 3]</span><a href="#pricing" class="btn-gateway-trigger">Connect Now</a></div>
+      <div class="gateway-segment-card"><h4>Organizations</h4><span>Host · Partner · Innovate[cite: 3]</span><a href="#contact" class="btn-gateway-trigger">Partner Now</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT INTERACTIVE NET MESH -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid-mesh">
+      <div class="contact-meta-card reveal">
+        <span class="section-label">// secure access</span>
+        <h3>Connect with KETH</h3>
+        <p>Initiate a verified routing bridge for placement integrations, hosted challenges, or pro member support arrays.</p>
+        <a href="mailto:sakethvedullapalli@gmail.com" class="contact-link-node">
+          <div class="contact-link-icon-wrap">📧</div>
+          <div><div class="contact-link-label">Direct Communication Routing</div><div class="contact-link-val">sakethvedullapalli@gmail.com</div></div>
+        </a>
+        <a href="https://linkedin.com/in/saketh-vedullapalli" target="_blank" rel="noopener" class="contact-link-node">
+          <div class="contact-link-icon-wrap">💼</div>
+          <div><div class="contact-link-label">Executive LinkedIn Node</div><div class="contact-link-val">saketh-vedullapalli</div></div>
+        </a>
+      </div>
+      <div class="contact-interactive-form reveal">
+        <div class="form-twin-row">
+          <div class="form-input-group"><label for="senderName">Sender Identification Name</label><input type="text" id="senderName" placeholder="Name / Organization Name" required></div>
+          <div class="form-input-group"><label for="senderEmail">Return Routing Email</label><input type="email" id="senderEmail" placeholder="comms@domain.com" required></div>
+        </div>
+        <div class="form-input-group"><label for="msgBody">Transmission Query Text</label><textarea id="msgBody" placeholder="Specify venture alignment parameters or program access inquiries..." required></textarea></div>
+        <button type="button" class="btn-main btn-main-primary" style="width:100%; justify-content:center;" onclick="executeTransmission()">Initialize Transmission</button>
+        <div class="form-success-toast" id="form-success-toast">✅ Communication string routed to primary email desk.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER INTEGRATION BLOCKS -->
+<footer>
+  <div class="footer-inner-mesh">
+    <div class="footer-brand-summary">
+      <h4>KETH</h4>
+      <p>Knowledge Empowered Through Hosting. Structuring modern networks to align skill vectors directly with global venture challenges.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Architecture</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Blueprint</a></li>
+        <li><a href="#ecosystem">Ecosystem Stages</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Programs</h5>
+      <ul>
+        <li><a href="#opportunities">Active Pipelines</a></li>
+        <li><a href="#pricing">Membership Access</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Profiles</h5>
+      <ul>
+        <li><a href="https://linkedin.com/in/saketh-vedullapalli" target="_blank" rel="noopener">LinkedIn Gateway</a></li>
+        <li><a href="https://github.com/sakethvvv" target="_blank" rel="noopener">GitHub Tree</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom-bar">
+    <span>© 2026 KETH. All Rights Reserved. Built for Investor Evaluation.</span>
+  </div>
+</footer>
+
+<!-- STICKY SIDE BAR PRO HOVER TRIGGERS -->
+<div class="sticky-access-portal">
+  <button type="button" class="btn-sticky-join" onclick="triggerProCheckout()">⚡ Join KETH Pro — ₹999</button>
+</div>
+
+<!-- ENVIRONMENT MOUNT LAYER (LIGHT/DARK MECHANISM) -->
+<button class="theme-switch-layer" onclick="toggleEcosystemTheme()" aria-label="Toggle structural theme layout">🌙</button>
+
+<script>
+// INITIALIZATION REVEAL ENGINE
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const preloader = document.getElementById('loader');
+    if(preloader) preloader.classList.add('hidden');
+  }, 1000);
+});
+
+// SCROLL TRACKER SECTOR INTERSECTIONS
+const activeRevealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Execute counters
+      e.target.querySelectorAll('.telemetry-num[data-target]').forEach(counter => {
+        runEcosystemCounter(counter);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(block => activeRevealObserver.observe(block));
+
+// REVEAL HERO ELEMENTS ON INITIAL LOAD IMMEDIATELY
+setTimeout(() => {
+  document.querySelectorAll('.hero .reveal').forEach(block => block.classList.add('visible'));
+}, 1100);
+
+// MULTI-STAGED TELEMETRY ARITHMETIC ENGINE
+function runEcosystemCounter(el) {
+  if (el.classList.contains('processed')) return;
+  el.classList.add('processed');
+  const maxTarget = parseInt(el.dataset.target);
+  const runtimeDuration = 1500;
+  const startTimestamp = performance.now();
+  
+  const step = (now) => {
+    const elapsed = now - startTimestamp;
+    const normalization = Math.min(elapsed / runtimeDuration, 1);
+    const cubicEase = 1 - Math.pow(1 - normalization, 3);
+    el.textContent = Math.floor(cubicEase * maxTarget) + '+';
+    if (normalization < 1) requestAnimationFrame(step);
+    else el.textContent = maxTarget + '+';
+  };
+  requestAnimationFrame(step);
+}
+
+// TOGGLE HANDLERS (MOBILE SHEETS)
+function toggleMobileMenu(status) {
+  const container = document.querySelector('.mobile-menu');
+  if(container) {
+    if(status) container.classList.add('open');
+    else container.classList.remove('open');
+  }
+}
+
+// TOGGLE THEME CORE ENGINE FUNCTION
+function toggleEcosystemTheme() {
+  document.body.classList.toggle('dark-mode');
+  const triggerKnob = document.querySelector('.theme-switch-layer');
+  const state = document.body.classList.contains('dark-mode');
+  if(triggerKnob) triggerKnob.textContent = state ? '☀️' : '🌙';
+  localStorage.setItem('keth-dark-theme', state);
+}
+
+if(localStorage.getItem('keth-dark-theme') === 'true') {
+  document.body.classList.add('dark-mode');
+  const triggerKnob = document.querySelector('.theme-switch-layer');
+  if(triggerKnob) triggerKnob.textContent = '☀️';
+}
+
+// REDIRECTION INLINE MODULES FOR CHECKOUT STRINGS
+function triggerProCheckout() {
+  const secureCheckoutMailto = `mailto:sakethvedullapalli@gmail.com?subject=KETH%20Pro%20Ecosystem%20Membership%20Activation&body=Hi%20Saketh%2C%20I%20wish%20to%20initialize%20membership%20onboard%20clearance%20for%20the%20KETH%20Pro%20Ecosystem%20tier%20(Lifetime%20Access%20-%20%E2%82%B9999).%20Please%20provide%20the%20secure%20payment%20clearance%20gateway%20link.`;
+  window.location.href = secureCheckoutMailto;
+}
+
+function executeTransmission() {
+  const name = document.getElementById('senderName').value.trim();
+  const email = document.getElementById('senderEmail').value.trim();
+  const body = document.getElementById('msgBody').value.trim();
+  if(!name || !email || !body) { alert('All alignment metadata parameters are required.'); return; }
+  
+  const confirmationToast = document.getElementById('form-success-toast');
+  const directMailtoGateway = `mailto:sakethvedullapalli@gmail.com?subject=Enterprise%20KETH%20Query%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent('Sender Address: ' + email + '\n\n' + body)}`;
+  
+  window.location.href = directMailtoGateway;
+  if(confirmationToast) confirmationToast.style.display = 'block';
+}
+
+// PREVENT NAVIGATION COLLISION MATRIX FOR SMOOTH ANCHORS
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const linkTarget = this.getAttribute('href');
+    if (linkTarget === '#') return;
+    const targetElement = document.querySelector(linkTarget);
+    if (targetElement) {
+      e.preventDefault();
+      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
